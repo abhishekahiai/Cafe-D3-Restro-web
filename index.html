@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe D3 & Restro - Artisanal Coffee</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <a href="#home">Cafe D3 & Restro</a>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#reservation" class="btn">Reservations</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Artisanal Coffee & Handcrafted Pastries</h1>
+                <p>Experience the perfect blend of tradition and innovation in every cup</p>
+                <a href="#menu" class="btn">Explore Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <h2>Our Menu</h2>
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-category="coffee">Coffee</button>
+                <button class="tab-btn" data-category="tea">Tea</button>
+                <button class="tab-btn" data-category="pastries">Pastries</button>
+                <button class="tab-btn" data-category="breakfast">Breakfast</button>
+            </div>
+            
+            <div class="menu-items">
+                <!-- Coffee Items -->
+                <div class="menu-category active" id="coffee">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Espresso">
+                        <div class="item-info">
+                            <h3>Espresso</h3>
+                            <p>Rich, concentrated coffee with a creamy crema</p>
+                            <span class="price">100</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1522992319-0365e5f11656?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Cappuccino">
+                        <div class="item-info">
+                            <h3>Cappuccino</h3>
+                            <p>Espresso with steamed milk and silky foam</p>
+                            <span class="price">250</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1568649929103-28ffbefaca1e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Latte">
+                        <div class="item-info">
+                            <h3>Latte</h3>
+                            <p>Smooth espresso with velvety steamed milk</p>
+                            <span class="price">400</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Cold Brew">
+                        <div class="item-info">
+                            <h3>Cold Brew</h3>
+                            <p>Slow-steeped for 18 hours for smooth flavor</p>
+                            <span class="price">500</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tea Items (hidden by default) -->
+                <div class="menu-category" id="tea">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Earl Grey">
+                        <div class="item-info">
+                            <h3>Earl Grey</h3>
+                            <p>Classic black tea with bergamot orange</p>
+                            <span class="price">50</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Chamomile">
+                        <div class="item-info">
+                            <h3>Chamomile</h3>
+                            <p>Soothing herbal infusion</p>
+                            <span class="price">90</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pastries Items (hidden by default) -->
+                <div class="menu-category" id="pastries">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Croissant">
+                        <div class="item-info">
+                            <h3>Butter Croissant</h3>
+                            <p>Flaky, buttery French pastry</p>
+                            <span class="price">200</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="data:image/jpeg;base64,
+                        /9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUTEhMVFRUXGRcYFxYYGBUYFhUXFxgXFhgXGBYYHSggGBolHRUVITEhJSkrLi4uFx8zODMtNygtLis
+                        BCgoKDg0OGxAQGy0mICYtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAJkBSQMBIgACEQEDEQH
+                        /xAAcAAADAAMBAQEAAAAAAAAAAAAEBQYCAwcBAAj/xABDEAABAgQEAwUGBAQEBQUBAAABAhEAAwQhBRIxQQZRYRMicYGRMkKhscHwBxRS0RUjcuEWYoLxM1OSotJDY4OjsiT
+                        /xAAZAQADAQEBAAAAAAAAAAAAAAABAgMABAX/xAAnEQACAgICAgEEAgMAAAAAAAAAAQIRAzESIUFREyIyYZEEoRSxwf/aAAwDAQACEQMRAD8A7Xnj7PC1NVGX5uIleIwKo+cQuNZGC62AbiHLQDrCfFMMQoGPp2JNCjEMbYG8B0PFMm8TT2amgL8xAu
+                        NV5WomEi6xQjnb7OpQ6KT8xGSaiJU4oRGP8XgVZuJZS6gQXIniIMY11jbK4gaEcWMkdJp1PD3D5URfCleZpDiOjUyA0JFWxZ9BMkRvEuB5ZaDEqjtx6OOdpmtN
+                        oyUY+UIxhxT548ePoxgBRmFRsCo0KWBqYw/OIGpjWCrC3jwmFs/G5KbFYfkL/KNtPisleixBUu6Nwe6DgqPY1omJOihGcUQjMnj6Naow7SCajNSOUaJlQpOocek
+                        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" alt="Cinnamon Roll">
+                        <div class="item-info">
+                            <h3>Cinnamon Roll</h3>
+                            <p>Sweet dough with cinnamon sugar and icing</p>
+                            <span class="price">500</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Breakfast Items (hidden by default) -->
+                <div class="menu-category" id="breakfast">
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Avocado Toast">
+                        <div class="item-info">
+                            <h3>Avocado Toast</h3>
+                            <p>Sourdough with smashed avocado, cherry tomatoes, and feta</p>
+                            <span class="price">150</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Breakfast Bowl">
+                        <div class="item-info">
+                            <h3>Acai Bowl</h3>
+                            <p>Acai blend topped with granola, banana, and honey</p>
+                            <span class="price">850</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Cafe D3 & Restro offers a flavorful and eclectic menu with its Indo‑Chinese and Mughlai specialties.
+                         It’s a solid pick for both dine-in and delivery in Hajipur, especially if you're after bold, spicy dishes in a casual, garden-style setting.</p>
+                    <p>While most reviews are positive, a few noted quality inconsistencies such as temperature or hygiene—so it’s advisable to check the most recent feedback if you’re planning a visit or ordering.</p>
+                    <a href="#contact" class="btn">Visit Us</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Coffee Shop Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <p>"The best latte I've ever had! The atmosphere is perfect for getting work done or catching up with friends."</p>
+                    <div class="customer">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Jessica T.">
+                        <span>Jessica T.</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"I come here every Saturday for their cold brew and avocado toast. Consistent quality and friendly service."</p>
+                    <div class="customer">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael R.">
+                        <span>Michael R.</span>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"As a coffee enthusiast, I appreciate their attention to detail. You can taste the care in every cup."</p>
+                    <div class="customer">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Amanda S.">
+                        <span>Amanda S.</span>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-btn next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Contact Us</h2>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Tulsi Singh Complex, Marai Road, Vishunpur Paltu, Hajipur   </p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p>(+91) 9006516677</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>cafeD3&restro@gmail.com</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <p>Monday - Friday: 6:30am - 7pm<br>Saturday - Sunday: 7am - 8pm</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="messageForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Modal -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Make a Reservation</h2>
+            <form id="reservationForm">
+                <div class="form-group">
+                    <input type="text" id="reservationName" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="reservationEmail" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="reservationPhone" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="reservationDate" required>
+                </div>
+                <div class="form-group">
+                    <input type="time" id="reservationTime" required>
+                </div>
+                <div class="form-group">
+                    <select id="reservationGuests" required>
+                        <option value="" disabled selected>Number of Guests</option>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5+">5+ People</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Book Table</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cafe D3 & Restro</h3>
+                    <p>Artisanal coffee and handcrafted pastries in the heart of Portland.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe for updates and special offers</p>
+                    <form id="newsletterForm">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Cafe D3 & Restro . All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
